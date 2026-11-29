@@ -18,8 +18,8 @@ const ex = K.S(K.EX.st);
 const exS = K.status(ex, 'deer', '2026-11-13');
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'How the dates were read', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'How the dates were read', path }])]} breadcrumbs={[{ label: 'How the dates were read' }]}>
+  <header class="mb-6"><h1 class="font-serif text-3xl font-bold text-navy-900 md:text-4xl">How the hunting season dates were read</h1></header>
   <article class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>How the hunting season dates were read</h1>
     <p><strong>Every hunting season answer on this site comes from one record per state, built from the 2026-27 season page or regulation PDF of its wildlife agency, read on {K.day(K.READ)}. The checker compares the date you pick with those periods; nothing is estimated.</strong></p>
     <p>{VALUE}</p>
     <h2>1. The documents</h2>

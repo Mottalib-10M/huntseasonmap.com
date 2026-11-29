@@ -105,10 +105,11 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
         <ResultCard label={out.label} value={out.value} sub={out.sub} flags={out.flags} mention={<MentionExemple lang="en" touched={touched} texte={out.example} aide={out.exampleAide} />}>
           <Rows rows={out.rows} />
           {out.link && <p className="mt-2 text-sm"><a href={out.link.href} target="_blank" rel="noopener" className="font-medium text-accent-700 underline underline-offset-2">{out.link.label} ↗</a></p>}
-          {out.note && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
           <ShareRow methodHref={methodHref} />
         </ResultCard>
       </div>
+      {/* Note de source sur toute la largeur : dans la colonne du résultat elle faisait 326 px à côté d'un grand vide */}
+      {out.note && <p className="mt-4 text-sm text-navy-600">{out.note}</p>}
       {out.table && (
         <div className="mt-4 overflow-x-auto">
           <table className={`w-full text-sm ${attributsTableau('auto', out.table.headers.length).classe}`}>

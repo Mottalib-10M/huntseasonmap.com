@@ -152,7 +152,7 @@ header nav[aria-label] .nav-dropdown-panel, #mobile-menu { background:#fff !impo
 header nav[aria-label] .nav-dropdown-panel a, #mobile-menu a, #mobile-menu button, #mobile-menu span { color:#111827 !important; }
 #mobile-menu { border-top:4px solid #B31942 !important; }
 /* Bandeau héros : couleur forte pleine largeur, titre serif, trait d'accent, chapeau adouci */
-main header:has(> h1) { background:#0A3161 !important; box-shadow:0 0 0 100vmax #0A3161; clip-path:inset(-3rem -100vmax 0 -100vmax); margin-bottom:0 !important; padding-top:.3rem !important; padding-bottom:.3rem !important; border:0 !important; }
+main header:has(> h1) { background:#0A3161 !important; border-image:linear-gradient(#0A3161 0 0) fill 0 / 0 / 3rem 100vmax 0 !important; border-style:solid !important; border-width:0 !important; margin-bottom:0 !important; padding-top:.3rem !important; padding-bottom:.3rem !important; }
 main header:has(> h1) h1 { font-family:'Source Serif 4', Georgia, serif !important; font-weight:700; letter-spacing:-0.015em; line-height:1.12; color:#fff !important; }
 main header:has(> h1) h1::after { content:""; display:block; width:4.5rem; height:4px; margin-top:.25rem; border-radius:3px; background:#B31942; }
 main header:has(> h1) h1 * { color:#fff !important; }
@@ -162,7 +162,7 @@ main header:has(> h1) a { color:#fff !important; text-decoration:underline; text
 main header:has(> h1) [class*="bg-"] { background:#fff !important; border-left:5px solid #B31942 !important; border-top:0 !important; border-right:0 !important; border-bottom:0 !important; }
 main header:has(> h1) [class*="bg-"], main header:has(> h1) [class*="bg-"] :is(p,li,label,small,span,strong,b,time,em) { color:#111827 !important; }
 main header:has(> h1) [class*="bg-"] a { color:#0A3161 !important; text-decoration-color:#B31942; }
-main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) { background:#0A3161 !important; box-shadow:0 0 0 100vmax #0A3161; clip-path:inset(0 -100vmax); margin-top:0 !important; margin-bottom:0 !important; padding-top:.2rem; padding-bottom:.35rem; border:0 !important; }
+main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) { background:#0A3161 !important; border-image:linear-gradient(#0A3161 0 0) fill 0 / 0 / 0 100vmax !important; border-style:solid !important; border-width:0 !important; margin-top:0 !important; margin-bottom:0 !important; padding-top:.2rem; padding-bottom:.35rem; }
 main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]), main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) *:not(main [class*="bg-"] *):not([class*="bg-"]):not(input):not(select):not(textarea):not(option) { color:#D6E0EE !important; }
 main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) :is(a,strong,b) { color:#fff !important; }
 main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) a { text-decoration:underline; text-decoration-color:#B31942; text-decoration-thickness:2px; }
@@ -222,6 +222,8 @@ footer, footer *:not(svg):not(path) { color:#E5E7EB !important; border-color:rgb
 footer a { color:#fff !important; text-decoration:underline; text-decoration-color:#B31942; text-underline-offset:3px; }
 footer [class*="bg-"]:not([aria-hidden]) { background:transparent !important; }
 /* Fil d'Ariane au-dessus du bandeau (pages à propos, légales) : sur l'aplat, en blanc */
-main:has(header > h1) > div:first-child:has(> nav[aria-label]):not(:has(h1)) { background:#0A3161; box-shadow:0 0 0 100vmax #0A3161; clip-path:inset(-1rem -100vmax); position:relative; z-index:1; }
+main:has(header > h1) > div:first-child:has(> nav[aria-label]):not(:has(h1)) { background:#0A3161; border-image:linear-gradient(#0A3161 0 0) fill 0 / 0 / 1rem 100vmax 0; position:relative; z-index:1; }
 main:has(header > h1) > div:first-child:has(> nav[aria-label]):not(:has(h1)) :is(a,span,li,p,time,svg) { color:#fff !important; }
 /* === fin de la charte du pays === */
+/* Simulateur à deux colonnes : le formulaire, plus court que le résultat, reste à l'écran pendant la lecture (pas de grand vide sous lui), si l'écran est assez haut pour le montrer en entier */
+@media (min-width: 1024px) and (min-height: 760px) { main [class*="lg:grid-cols-[minmax(0,1fr)_minmax(0,2"] > form, main .rechner-mini > .grid > form { position: sticky; top: 5rem; align-self: start; } }

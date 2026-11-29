@@ -123,8 +123,9 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
               <button class="nav-dropdown-trigger whitespace-nowrap flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-navy-600 hover:bg-navy-50 hover:text-navy-900" aria-haspopup="true" aria-expanded="false">
                 {cat.label}<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
               </button>
-              <div class={`nav-dropdown-panel absolute top-full z-50 mt-1 hidden w-72 rounded-xl border border-navy-200 bg-white p-3 shadow-lg ${idx >= cats.length - 1 ? 'right-0' : 'left-0'}`}>
-                <div class="space-y-0.5">{cat.links.map((l) => <a href={l.href} class="block rounded-lg px-3 py-2 text-sm leading-snug text-navy-700 [overflow-wrap:anywhere] hover:bg-accent-50 hover:text-accent-700">{l.label}</a>)}</div>
+              <div class={`nav-dropdown-panel absolute top-full z-50 mt-1 hidden ${cat.links.length > 10 ? 'w-[34rem]' : 'w-72'} rounded-xl border border-navy-200 bg-white p-3 shadow-lg ${idx >= cats.length - 1 ? 'right-0' : 'left-0'}`}>
+                {/* Plus de 10 liens : deux colonnes, sinon le bas du menu passe sous l'écran d'un portable (720 px) */}
+                <div class={cat.links.length > 10 ? 'grid grid-cols-2 gap-x-2 gap-y-0.5' : 'space-y-0.5'}>{cat.links.map((l) => <a href={l.href} class="block rounded-lg px-3 py-2 text-sm leading-snug text-navy-700 [overflow-wrap:anywhere] hover:bg-accent-50 hover:text-accent-700">{l.label}</a>)}</div>
               </div>
             </div>
           ))}
