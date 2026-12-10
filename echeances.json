@@ -1,5 +1,26 @@
 [
-  {"page": "/en/", "chiffre": "Dates 2027-28 des 22 autres États (cerf, dinde d'automne), annoncées au printemps ou à l'été 2027", "source": "page de saisons de chaque agence, champ src de src/data/seasons.json", "relireLe": "2027-03-01"},
-  {"page": "/en/duck-season-by-state/", "chiffre": "Saisons de canard 2027-28 (cadres fédéraux puis dates des 6 États)", "source": "US Fish and Wildlife Service, Federal Register, puis agences des États", "relireLe": "2027-04-01"},
-  {"page": "/en/hunting-license/", "chiffre": "Prix des permis 2027-28", "source": "pages de tarifs des agences, champ src de src/data/licenses.json", "relireLe": "2027-03-01"}
+  {
+    "page": "/en/",
+    "chiffre": "Dates 2027-28 des 22 autres États (cerf, dinde d'automne), annoncées au printemps ou à l'été 2027",
+    "source": "page de saisons de chaque agence, champ src de src/data/seasons.json",
+    "relireLe": "2027-03-01"
+  },
+  {
+    "page": "/en/duck-season-by-state/",
+    "chiffre": "Saisons de canard 2027-28 (cadres fédéraux puis dates des 6 États)",
+    "source": "US Fish and Wildlife Service, Federal Register, puis agences des États",
+    "relireLe": "2027-04-01"
+  },
+  {
+    "page": "/en/hunting-license/",
+    "chiffre": "Prix des permis 2027-28",
+    "source": "pages de tarifs des agences, champ src de src/data/licenses.json",
+    "relireLe": "2027-03-01"
+  },
+  {
+    "page": "/en/maine-deer-season-2027/",
+    "chiffre": "Règle du cerf sans bois 2027-28 du Maine (districts où un cerf des deux sexes est permis), en attente de la réglementation du printemps 2027",
+    "source": "https://www.maine.gov/ifw/docs/26-MDIFW-13-Hunting-Seasons-Stand-Alone-2027-28.pdf",
+    "relireLe": "2027-05-01"
+  }
 ]

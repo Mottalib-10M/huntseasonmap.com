@@ -1,0 +1,45 @@
+{
+  "read": "2026-12-10",
+  "note": "2027-28 deer dates already published by two agencies, read on 2026-12-10: Maine's 2027-28 hunting seasons summary (PDF, last updated 11/10/2026) and Colorado's 2025-2029 big game season structure (PDF). Each period as printed; s = name, a = area, r = ranges [first day, last day] inclusive.",
+  "states": [
+    {
+      "code": "ME", "name": "Maine", "agency": "Maine Department of Inland Fisheries and Wildlife", "short": "MDIFW", "noSunday": true,
+      "src": [{ "t": "2027-28 Maine hunting seasons (PDF, last updated 11/10/2026)", "u": "https://www.maine.gov/ifw/docs/26-MDIFW-13-Hunting-Seasons-Stand-Alone-2027-28.pdf" }],
+      "deer": [
+        { "s": "Expanded archery", "a": "designated areas only", "r": [["2027-09-11", "2027-12-11"]] },
+        { "s": "Regular archery", "a": "all WMDs", "r": [["2027-10-02", "2027-10-29"]] },
+        { "s": "Youth deer hunt", "a": "all WMDs", "r": [["2027-10-22", "2027-10-23"]] },
+        { "s": "Maine resident only day, firearms", "a": "all WMDs", "r": [["2027-10-30", "2027-10-30"]] },
+        { "s": "Firearms season", "a": "all WMDs", "r": [["2027-11-01", "2027-11-27"]] },
+        { "s": "Muzzleloader, statewide", "a": "all WMDs", "r": [["2027-11-29", "2027-12-04"]] },
+        { "s": "Muzzleloader, second week", "a": "WMDs 12-18 and 20-29", "r": [["2027-12-06", "2027-12-11"]] }
+      ]
+    },
+    {
+      "code": "CO", "name": "Colorado", "agency": "Colorado Parks and Wildlife", "short": "CPW", "noSunday": false,
+      "src": [{ "t": "2025-2029 Big Game Season Structure (PDF)", "u": "https://cpw.state.co.us/sites/default/files/dam/ifgylu070o/final_bgss2025-2029.pdf" }],
+      "deer": [
+        { "s": "Archery, deer and elk", "a": "west of I-25 and GMU 140", "r": [["2027-09-02", "2027-09-30"]] },
+        { "s": "Muzzleloader, deer and elk", "a": "west of I-25 and GMU 140", "r": [["2027-09-11", "2027-09-19"]] },
+        { "s": "High country deer (limited, antlered)", "a": "high country or wilderness parts of select units", "r": [["2027-09-11", "2027-09-19"]] },
+        { "s": "First regular rifle elk, optional deer", "a": "west of I-25 and GMU 140", "r": [["2027-10-13", "2027-10-17"]] },
+        { "s": "Second regular rifle, deer and elk", "a": "west of I-25 and GMU 140", "r": [["2027-10-23", "2027-10-31"]] },
+        { "s": "Third regular rifle, deer and elk", "a": "west of I-25 and GMU 140", "r": [["2027-11-06", "2027-11-14"]] },
+        { "s": "Fourth regular rifle, deer and elk", "a": "west of I-25 and GMU 140", "r": [["2027-11-17", "2027-11-21"]] },
+        { "s": "Plains archery deer (days open in every plains unit)", "a": "east of I-25 except GMU 140", "r": [["2027-10-01", "2027-10-29"], ["2027-11-10", "2027-11-30"], ["2027-12-15", "2027-12-31"]] },
+        { "s": "Plains muzzleloader deer", "a": "east of I-25 except GMU 140", "r": [["2027-10-09", "2027-10-17"]] },
+        { "s": "Plains rifle deer", "a": "east of I-25 except GMU 140", "r": [["2027-10-30", "2027-11-09"]] },
+        { "s": "Late plains rifle deer", "a": "east of I-25 except GMU 140, units with a late season", "r": [["2027-12-01", "2027-12-14"]] }
+      ],
+      "later": [
+        { "s": "Muzzleloader, deer and elk", "y2028": ["2028-09-09", "2028-09-17"], "y2029": ["2029-09-08", "2029-09-16"] },
+        { "s": "First regular rifle elk, optional deer", "y2028": ["2028-10-11", "2028-10-15"], "y2029": ["2029-10-10", "2029-10-14"] },
+        { "s": "Second regular rifle, deer and elk", "y2028": ["2028-10-21", "2028-10-29"], "y2029": ["2029-10-20", "2029-10-28"] },
+        { "s": "Third regular rifle, deer and elk", "y2028": ["2028-11-04", "2028-11-12"], "y2029": ["2029-11-03", "2029-11-11"] },
+        { "s": "Fourth regular rifle, deer and elk", "y2028": ["2028-11-15", "2028-11-19"], "y2029": ["2029-11-14", "2029-11-18"] },
+        { "s": "Plains muzzleloader deer", "y2028": ["2028-10-14", "2028-10-22"], "y2029": ["2029-10-13", "2029-10-21"] },
+        { "s": "Plains rifle deer", "y2028": ["2028-10-28", "2028-11-07"], "y2029": ["2029-10-27", "2029-11-06"] }
+      ]
+    }
+  ]
+}
