@@ -12,6 +12,8 @@ import { helpers, SOURCES } from '../lib/helpers';
 import { KIT as K } from '../lib/kit';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
 import { AUTHOR_NAME } from '../data/site-config';
+import { READ } from '../lib/engine/seasons';
+import { LREAD } from '../lib/engine/licenses';
 import type { PageDef } from '../lib/page-types';
 interface Props { page: PageDef }
 const { page } = Astro.props;
@@ -19,12 +21,14 @@ const lang = 'en';
 const ui = t(lang);
 const path = route(page.id, lang);
 const group = GROUPS.find((g) => g.id === page.group)!;
-const jsonLd = [webApplicationSchema({ name: page.h1, description: page.description, path, lang }), articleSchema({ title: page.h1, description: page.description, path, lang }), webPageSchema({ name: page.h1, description: page.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: page.nav, path }])];
+// One date per page (MASTERFACTORY IV.8.2): the day its data was read, license pages on the license reading.
+const date = page.date ?? (page.group === 'licenses' || page.id === 'hunting-license-cost-by-state' ? LREAD : READ);
+const jsonLd = [webApplicationSchema({ name: page.h1, description: page.description, path, lang, date }), articleSchema({ title: page.h1, description: page.description, path, lang, date }), webPageSchema({ name: page.h1, description: page.description, path, lang, date }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: page.nav, path }])];
 if (page.faqs.length) jsonLd.push(faqSchema(page.faqs, lang));
 const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id), description: pageById(id)?.card ?? '' }));
 const sources = page.sources.map((k) => ({ name: SOURCES[k].label, url: SOURCES[k].url }));
 ---
-<PageLayout title={page.title} description={page.description} lang={lang} jsonLd={jsonLd} faqs={page.faqs} related={related} sources={sources} breadcrumbs={[{ label: group.label }, { label: page.nav }]}>
+<PageLayout title={page.title} description={page.description} lang={lang} date={date} jsonLd={jsonLd} faqs={page.faqs} related={related} sources={sources} breadcrumbs={[{ label: group.label }, { label: page.nav }]}>
   <article>
     <header class="mb-4">
       <h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{page.h1}</h1>

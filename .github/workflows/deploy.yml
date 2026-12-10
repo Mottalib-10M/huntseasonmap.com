@@ -8,6 +8,8 @@ name: Daily rebuild and deploy
 on:
   schedule:
     - cron: "5 7 * * *"
+    # Second run: GitHub often starts the 07:05 run hours late (audit 2026-12-10), so the home page spoke of the day before.
+    - cron: "35 12 * * *"
   push:
     branches: [main]
   workflow_dispatch:

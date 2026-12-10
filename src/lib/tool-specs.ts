@@ -95,9 +95,6 @@ const nextText = (S: { open: Season[]; next: { season: Season; start: string; in
 /** Who the status is for: "gun hunters", "bowhunters", "duck hunters". */
 const HUNTERS: Record<Method | 'any', string> = { gun: 'gun hunters', archery: 'bowhunters', muzzleloader: 'muzzleloader hunters', youth: 'youth and special hunts', other: 'other hunts', any: 'deer hunters' };
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
-/** The reader's own day in the browser (the build day at build time): "today" only when it is. */
-const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const when = (iso: string) => (iso === localToday() ? 'today' : `on ${dayText(iso)}`);
 /** "Archery (stalk hunting), Special youth gun (under 16)": each name once (the table names the areas). */
 const names = (ss: Season[]) => [...new Set(ss.map((x) => x.s))].join(', ');
 /** The sentence of the deer note that says licenses are drawn (Colorado, Utah, the Dakotas), shown in bold. */
@@ -131,7 +128,7 @@ function openAnswer(v: V): ToolOut {
   const youthOpen = method === 'gun' && S.others.some((x) => methodOf(x) === 'youth');
   const who = sp === 'deer' ? `${youthOpen ? 'adult ' : ''}${HUNTERS[method]}` : `${spLabel(sp)} hunters`;
   const flags = [
-    ...(S.others.length ? [`${S.open.length ? 'Also open' : 'Open'} ${when(iso)} for: ${names(S.others)}`] : []),
+    ...(S.others.length ? [`${S.open.length ? 'Also open' : 'Open'} on ${dayText(iso)} for: ${names(S.others)}`] : []),
     ...(drawLine(st, sp) ? [drawLine(st, sp)!] : []),
   ];
   const sundays = sundayClosed(st, sp) ? [['Sundays', `closed for ${sp === 'duck' && !st.noSunday ? 'migratory birds' : 'all hunting'}`] as [string, string]] : [];

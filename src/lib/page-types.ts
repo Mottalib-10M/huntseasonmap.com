@@ -51,5 +51,7 @@ export interface PageDef {
   related: string[];
   /** Keys of params-2026.json > sources. */
   sources: string[];
+  /** Date the data of this page was last read (shown, dateModified). Default: see ContentPage. */
+  date?: string;
 }
 export const definePage = (p: PageDef): PageDef => p;

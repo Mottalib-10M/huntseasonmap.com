@@ -125,7 +125,7 @@ export function statePages(): PageDef[] {
       a: `The headline period, ${lower(g.s)}, opens on ${dayText(g.r[0][0])} (${g.a}) and runs ${rangesText(g)}. ${methods.filter((y) => y.m !== 'gun').map((y) => `${METHOD_LABEL[y.m]} opens ${dayText(y.o!.start)} (${y.o!.season.a})`).join('; ')}${methods.some((y) => y.m !== 'gun') ? '.' : ''} The last deer period of 2026-27 in ${st.name} ends on ${dayText(lastEnd(st.deer))}. Dates as printed by ${st.short}, read on Nov. 13, 2026; other zones may open on other days, as the table on this page shows.`.replace(/\s+/g, ' '),
     };
     return {
-      id: st.slug, group: 'states', order: 200 + i, slug: st.slug,
+      id: st.slug, group: 'states', order: 200 + i, slug: st.slug, date: st.read,
       nav: st.name,
       card: `${g.s}: ${rangesText(g)}.`,
       title: titleOf(st), description: descriptionOf(st),

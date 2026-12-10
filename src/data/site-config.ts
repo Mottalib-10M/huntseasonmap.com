@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+/** Date of the last commit touching the content (scripts/date-maj.mjs, run by prebuild; MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of 2026-27 hunting season dates and license prices, read state by state on the pages and PDFs of the state wildlife agencies"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the 2026-27 season pages and regulation PDFs published by state wildlife agencies and copies the dates and license prices into one calendar you can query by date. Every date links to the agency page or PDF it was read on, with the reading date. We are not a wildlife agency, sell no license and no hunting gear, and ask for no contact details."};
