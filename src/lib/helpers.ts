@@ -21,8 +21,8 @@ export const SOURCES: Record<string, { url: string; label: string }> = Object.fr
     ...s.src.map((x, i) => [`st_${s.code}_${i}`, { url: x.u, label: `${s.agency}: ${x.t} (read November 13, 2026)` }]),
     ...(s.lic?.src ?? []).filter((x) => !s.src.some((y) => y.u === x.u)).map((x, i) => [`lic_${s.code}_${i}`, { url: x.u, label: `${s.agency}: ${x.t} (read November 13, 2026)` }]),
   ]),
-  // 2027-28 dates already published (src/data/seasons-2027.json, read on 2026-12-10): s27_ME_0, s27_CO_0.
-  ...(S27 as unknown as { states: LSt[] }).states.flatMap((s) => s.src.map((x, i) => [`s27_${s.code}_${i}`, { url: x.u, label: `${s.agency}: ${x.t} (read December 10, 2026)` }])),
+  // 2027-28 dates already published (src/data/seasons-2027.json, read on each state's date): s27_ME_0, s27_MO_0, s27_CO_0.
+  ...(S27 as unknown as { states: Array<LSt & { read?: string }>; read: string }).states.flatMap((s) => s.src.map((x, i) => [`s27_${s.code}_${i}`, { url: x.u, label: `${s.agency}: ${x.t} (read ${new Date(s.read ?? (S27 as { read: string }).read).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })})` }])),
   // 50-state license fees (src/data/licenses.json, read on 2026-11-14): lj_TX_0… and the official store buy_TX.
   ...(LJ as unknown as { states: LSt[] }).states.flatMap((s) => [
     ...s.src.map((x, i) => [`lj_${s.code}_${i}`, { url: x.u, label: `${s.agency}: ${x.t} (read November 14, 2026)` }]),

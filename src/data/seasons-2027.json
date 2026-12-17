@@ -1,6 +1,6 @@
 {
   "read": "2026-12-10",
-  "note": "2027-28 deer dates already published by two agencies, read on 2026-12-10: Maine's 2027-28 hunting seasons summary (PDF, last updated 11/10/2026) and Colorado's 2025-2029 big game season structure (PDF). Each period as printed; s = name, a = area, r = ranges [first day, last day] inclusive.",
+  "note": "2027-28 deer dates already published by three agencies: read on 2026-12-10, Maine's 2027-28 hunting seasons summary (PDF, last updated 11/10/2026) and Colorado's 2025-2029 big game season structure (PDF); read on 2026-12-17, Missouri's deer season page (MDC), which lists the 2027-28 portions. A state's own read date, when given, overrides the top one. Each period as printed; s = name, a = area, r = ranges [first day, last day] inclusive.",
   "states": [
     {
       "code": "ME", "name": "Maine", "agency": "Maine Department of Inland Fisheries and Wildlife", "short": "MDIFW", "noSunday": true,
@@ -13,6 +13,17 @@
         { "s": "Firearms season", "a": "all WMDs", "r": [["2027-11-01", "2027-11-27"]] },
         { "s": "Muzzleloader, statewide", "a": "all WMDs", "r": [["2027-11-29", "2027-12-04"]] },
         { "s": "Muzzleloader, second week", "a": "WMDs 12-18 and 20-29", "r": [["2027-12-06", "2027-12-11"]] }
+      ]
+    },
+    {
+      "code": "MO", "name": "Missouri", "agency": "Missouri Department of Conservation", "short": "MDC", "noSunday": false, "read": "2026-12-17",
+      "src": [{ "t": "White-tailed deer: seasons (2027-28 portions listed)", "u": "https://mdc.mo.gov/hunting-trapping/species/deer" }],
+      "deer": [
+        { "s": "Archery", "a": "Statewide", "r": [["2027-09-15", "2027-11-12"], ["2027-11-24", "2028-01-15"]] },
+        { "s": "Firearms: antlerless portions", "a": "Select counties", "r": [["2027-10-08", "2027-10-10"], ["2027-12-04", "2027-12-12"]] },
+        { "s": "Firearms: youth portions", "a": "Statewide", "r": [["2027-10-23", "2027-10-24"], ["2027-11-26", "2027-11-28"]] },
+        { "s": "Firearms: November portion", "a": "Statewide", "r": [["2027-11-13", "2027-11-23"]] },
+        { "s": "Firearms: alternative methods", "a": "Statewide", "r": [["2027-12-25", "2028-01-04"]] }
       ]
     },
     {

@@ -13,6 +13,9 @@ import { NOTES_1 } from '../content/states/notes-1';
 import { NOTES_2 } from '../content/states/notes-2';
 import { NOTES_3 } from '../content/states/notes-3';
 import { NOTES_4 } from '../content/states/notes-4';
+import S27 from '../data/seasons-2027.json';
+/** States whose agency already published 2027-28 dates: their page links to the <slug>-2027 page. */
+const HAS_2027 = new Set((S27 as { states: Array<{ code: string }> }).states.map((s) => s.code));
 
 export interface StateNote {
   /** ONE paragraph of 120 words or more, the cited answer for that state (what is particular there). */
@@ -141,6 +144,7 @@ ${h.mini('countdown', { t: `How many days until your ${st.name} opener?`, p: ['m
 <h2>Before you go out in ${st.name}</h2>
 <p>${note.check}${sundayClosed(st, 'deer') ? ` ${st.name} closes hunting on Sundays: the checker counts a Sunday inside a season as closed.` : ''}</p>
 ${deerCost.total !== null || deerCostNon.total !== null ? `<p>What an adult pays ${st.short} for a deer hunt, before agent fees: ${deerCost.total !== null ? `${usd(deerCost.total)} for a resident` : 'resident price not read'} and ${deerCostNon.total !== null ? `${usd(deerCostNon.total)} for a nonresident` : 'nonresident price not read'}. The ${h.a('hunting-license-cost-by-state', 'license cost comparison')} sets it beside the other states.</p>` : ''}
+${HAS_2027.has(st.code) ? `<h2>${kw} 2027</h2><p>The ${st.agency} has already published its 2027-28 deer dates: the ${h.a(`${st.slug}-2027`, `${kw} 2027`)} page lists every period with a checker for fall 2027, and the ${h.a('deer-season-2027', 'deer season 2027 page')} compares the states already out.</p>` : ''}
 ${st.turkey ? `<h2>Turkey season in ${st.name}</h2>${seasonTable(st, 'turkey', h)}${st.turkeyNote ? `<p>${st.turkeyNote}</p>` : ''}<p>Every state with turkey dates read is on the ${h.a('turkey-season-by-state', 'turkey season page')}.</p>` : ''}
 ${st.duck ? `<h2>Duck season in ${st.name}</h2>${seasonTable(st, 'duck', h)}${st.duckNote ? `<p>${st.duckNote}</p>` : ''}<p>Duck hunters 16 and older also carry the federal duck stamp: see the ${h.a('duck-season-by-state', 'duck season page')}.</p>` : ''}
 `,

@@ -213,3 +213,21 @@ describe('coverage said up front (naive testers, 2026-11-14, 4th round)', () => 
     expect(m.kind === 'select' && m.dynHelp?.({ ...v, m: 'archery' })).toMatch(/^Archery/);
   });
 });
+
+/* Missouri 2027-28, as listed on MDC's deer page (read 2026-12-17): November portion Nov. 13 to 23, 2027, archery
+ * Sept. 15 to Nov. 12 then Nov. 24, 2027 to Jan. 15, 2028. Checked by hand against the page. */
+describe('Missouri 2027-28 checker', () => {
+  const run = (v: Record<string, string | number>) => { const t = getTool('season2027', { st: 'MO' }); return t.run({ ...Object.fromEntries(t.inputs.map((i) => [i.id, i.def])), ...v }); };
+  it('defaults to the November portion on its opening day', () => {
+    const out = run({});
+    expect(out.value).toBe('Open');
+    expect(out.label).toBe('Missouri, firearms: November portion, on Nov. 13, 2027');
+  });
+  it('Nov. 12, 2027: November portion opens in 1 day; archery open, last day Nov. 12', () => {
+    expect(run({ mo: '2027-11', d: 12 }).value).toBe('Closed, opens in 1 day');
+    const a = run({ p: '0', mo: '2027-11', d: 12 });
+    expect(a.value).toBe('Open');
+    expect(a.sub).toContain('last day Nov. 12, 2027');
+    expect(run({ p: '0', mo: '2027-11', d: 20 }).sub).toContain('opens Nov. 24, 2027');
+  });
+});

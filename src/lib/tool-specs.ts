@@ -391,14 +391,16 @@ function tagAnswer(v: V): ToolOut {
 }
 
 /* ---------- 2027-28: the two states whose agencies already published their dates (src/data/seasons-2027.json) ---------- */
-export interface State27 { code: string; name: string; agency: string; short: string; noSunday: boolean; src: Array<{ t: string; u: string }>; deer: Season[]; later?: Array<{ s: string; y2028: [string, string]; y2029: [string, string] }> }
+export interface State27 { code: string; name: string; agency: string; short: string; noSunday: boolean; read?: string; src: Array<{ t: string; u: string }>; deer: Season[]; later?: Array<{ s: string; y2028: [string, string]; y2029: [string, string] }> }
 export const READ_2027: string = (S27 as { read: string }).read;
 export const STATES_2027 = (S27 as unknown as { states: State27[] }).states;
+/** Day this state's 2027-28 dates were read (its own, else the file's). */
+export const read27 = (st: State27) => st.read ?? READ_2027;
 export const st27 = (code: string) => { const x = STATES_2027.find((y) => y.code === code); if (!x) throw new Error(`No 2027-28 dates for ${code}`); return x; };
 /** August 2027 to January 2028: every 2027-28 deer period read falls inside. */
 const MONTHS_2027 = Array.from({ length: 6 }, (_, i) => { const y = i < 5 ? 2027 : 2028, m = ((i + 7) % 12) + 1; return { value: `${y}-${String(m).padStart(2, '0')}`, label: `${longDay(`${y}-${String(m).padStart(2, '0')}-01`).replace(/ 1,/, '')}` }; });
-/** The headline gun period of 2027-28: Maine's firearms season, Colorado's second regular rifle season. */
-export const main27 = (st: State27) => st.deer.findIndex((x) => /^Firearms season|^Second regular rifle/.test(x.s));
+/** The headline gun period of 2027-28: Maine's firearms season, Colorado's second regular rifle season, Missouri's November portion. */
+export const main27 = (st: State27) => st.deer.findIndex((x) => /^Firearms season|^Second regular rifle|^Firearms: November portion/.test(x.s));
 function season2027Answer(v: V): ToolOut {
   const st = st27(s(v, 'st')), iso = isoOf(s(v, 'mo'), n(v, 'd')), p = s(v, 'p');
   const asState = { noSunday: st.noSunday } as State;
@@ -408,7 +410,7 @@ function season2027Answer(v: V): ToolOut {
   const sunday = st.noSunday && isSunday(iso) && sel.some((x) => coversDate(x, iso));
   const nexts = sel.flatMap((x) => x.r.filter((r) => r[0] > iso).map((r) => ({ x, start: r[0] }))).sort((a, b) => a.start.localeCompare(b.start));
   const nx = nexts[0];
-  const what = p === 'all' ? 'any deer period' : sel[0].s.toLowerCase();
+  const what = p === 'all' ? 'any deer period' : sel[0].s.charAt(0).toLowerCase() + sel[0].s.slice(1);
   return {
     label: `${st.name}, ${what}, on ${dayText(iso)}`,
     value: open.length ? 'Open' : sunday ? 'Closed (Sunday)' : nx ? `Closed, opens in ${plural(daysBetween(iso, nx.start), 'day', 'days')}` : 'Over for 2027-28',
@@ -425,7 +427,7 @@ function season2027Answer(v: V): ToolOut {
       rows: st.deer.map((x) => [x.s, x.a, rangesText(x), word(x)]),
       align: ['l', 'l', 'l', 'l'],
     },
-    note: `Dates as published by ${st.agency} (${st.src.map((x) => x.t).join('; ')}), read on ${longDay(READ_2027)}. Licenses, units and bag limits decide where you may hunt: check the regulations before you go.`,
+    note: `Dates as published by ${st.agency} (${st.src.map((x) => x.t).join('; ')}), read on ${longDay(read27(st))}. Licenses, units and bag limits decide where you may hunt: check the regulations before you go.`,
     example: `Shown for ${longDay(iso)}`, exampleAide: 'pick a period or another date',
   };
 }
